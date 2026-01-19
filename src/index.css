@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  :root {
+    --ml-bg: #f3efe9;
+    --ml-surface: #ffffff;
+    --ml-border: #e8dfd2;
+    --ml-text: #1b1a17;
+    --ml-muted: #6f6760;
+    --ml-accent: #1677ff;
+    --ml-accent-strong: #0958d9;
+    --ml-shadow: 0 14px 32px rgba(27, 26, 23, 0.08);
+  }
+
+  body {
+    @apply m-0 p-0 font-sans antialiased;
+    background: var(--ml-bg);
+    color: var(--ml-text);
+    font-family: 'Manrope', 'Helvetica Neue', sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 rounded-xl font-semibold transition-all duration-200 active:scale-95;
+    background: var(--ml-accent);
+    color: var(--ml-text);
+  }
+
+  .btn-primary:hover {
+    background: var(--ml-accent-strong);
+    box-shadow: var(--ml-shadow);
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-xl font-semibold transition-all duration-200 active:scale-95;
+    background: var(--ml-border);
+    color: var(--ml-text);
+  }
+
+  .btn-secondary:hover {
+    background: #dfd4c6;
+  }
+
+  .card {
+    @apply rounded-2xl p-6 transition-all duration-200;
+    background: var(--ml-surface);
+    border: 1px solid var(--ml-border);
+    box-shadow: var(--ml-shadow);
+  }
+}
+
+.ant-layout {
+  background: var(--ml-bg);
+}
+
+.ant-typography,
+.ant-btn,
+.ant-input,
+.ant-select,
+.ant-radio,
+.ant-menu,
+.ant-modal,
+.ant-picker,
+.ant-dropdown {
+  font-family: 'Manrope', 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.ant-btn-primary {
+  background: var(--ml-accent);
+  border-color: var(--ml-accent);
+  color: #ffffff;
+}
+
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+  background: var(--ml-accent-strong);
+  border-color: var(--ml-accent-strong);
+  color: #ffffff;
+}
+
+.ant-btn-primary:active {
+  background: var(--ml-accent-strong);
+  border-color: var(--ml-accent-strong);
+}
+
+.ant-btn-default:hover,
+.ant-btn-default:focus,
+.ant-btn-text:hover,
+.ant-btn-text:focus {
+  color: var(--ml-text);
+}
+
+.ant-btn-default {
+  border-color: var(--ml-border);
+  color: var(--ml-text);
+}
+
+.ant-btn-default:hover,
+.ant-btn-default:focus {
+  color: var(--ml-text);
+  border-color: var(--ml-border);
+}
+
+.ant-btn-text {
+  color: var(--ml-text);
+}
+
+.ant-btn:focus,
+.ant-btn:focus-visible,
+.ant-btn-primary:focus,
+.ant-btn-primary:hover,
+.ant-btn-primary:active,
+.ant-btn-default:focus,
+.ant-btn-default:hover {
+  box-shadow: none;
+}
+
+.ant-btn-primary:focus-visible,
+.ant-btn-default:focus-visible {
+  outline: none;
+}
+
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  color: #ffffff;
+  border-color: var(--ml-accent);
+  background: var(--ml-accent);
+}
+
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled)::before {
+  background-color: var(--ml-accent);
+}

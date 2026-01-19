@@ -1,0 +1,15 @@
+/* Минимальные стили, основное через Tailwind */
+.ant-modal-content {
+  border-radius: 12px;
+}
+
+.ant-dropdown-menu {
+  border-radius: 8px;
+}
+
+/* Плавные анимации */
+* {
+  transition-property: color, background-color, border-color, transform, opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
