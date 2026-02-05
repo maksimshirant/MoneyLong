@@ -194,7 +194,7 @@ const App: React.FC = () => {
         backgroundColor={backgroundColor}
         onBackgroundChange={handleBackgroundChange}
       />
-      <Content className="p-6 max-w-7xl mx-auto w-full">
+      <Content className="p-4 sm:p-6 max-w-7xl mx-auto w-full pb-24 sm:pb-6">
         {currentWallet ? (
           <TransactionView
             transactions={transactions}

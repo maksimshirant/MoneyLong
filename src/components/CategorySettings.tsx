@@ -124,7 +124,8 @@ const CategorySettings: React.FC<Props> = ({
         open={open}
         onCancel={onClose}
         footer={null}
-        width={700}
+        width={{ xs: '90%', sm: 600, md: 700 }}
+        centered
         className="rounded-xl"
       >
         <Tabs
@@ -176,6 +177,8 @@ const CategorySettings: React.FC<Props> = ({
         }}
         okText={editingCategory ? 'Сохранить' : 'Добавить'}
         cancelText="Отмена"
+        width={{ xs: '90%', sm: 500 }}
+        centered
         footer={[
           editingCategory && (
             <Popconfirm
@@ -208,7 +211,7 @@ const CategorySettings: React.FC<Props> = ({
           </Form.Item>
 
           <Form.Item name="icon" label="Иконка" rules={[{ required: true, message: 'Выберите иконку' }]}>
-            <div className="grid grid-cols-6 gap-2 max-h-56 overflow-auto">
+            <div className="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-56 overflow-auto">
               {availableIcons.map((icon) => {
                 const IconComponent = (Icons as any)[icon.value];
                 const isActive = selectedIcon === icon.value;

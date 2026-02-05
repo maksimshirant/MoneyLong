@@ -102,7 +102,8 @@ const WalletSettings: React.FC<Props> = ({ open, onClose, wallets, onAdd, onUpda
         open={open}
         onCancel={onClose}
         footer={null}
-        width={700}
+        width={{ xs: '90%', sm: 600, md: 700 }}
+        centered
         className="rounded-xl"
       >
         <div className="space-y-4">
@@ -149,6 +150,8 @@ const WalletSettings: React.FC<Props> = ({ open, onClose, wallets, onAdd, onUpda
         }}
         okText={editingWallet ? 'Сохранить' : 'Добавить'}
         cancelText="Отмена"
+        width={{ xs: '90%', sm: 500 }}
+        centered
         footer={[
           editingWallet && (
             <Popconfirm
@@ -204,7 +207,7 @@ const WalletSettings: React.FC<Props> = ({ open, onClose, wallets, onAdd, onUpda
       )}
 
           <Form.Item name="icon" label="Иконка" rules={[{ required: true, message: 'Выберите иконку' }]}>
-            <div className="grid grid-cols-6 gap-2 max-h-56 overflow-auto">
+            <div className="grid grid-cols-5 sm:grid-cols-6 gap-2 max-h-56 overflow-auto">
               {availableIcons.map((icon) => {
                 const IconComponent = (Icons as any)[icon.value];
                 const isActive = selectedIcon === icon.value;

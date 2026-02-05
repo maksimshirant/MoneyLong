@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Layout, Button, Dropdown, Menu, Popconfirm, Modal, ColorPicker } from 'antd';
-import { WalletOutlined, UserOutlined, SettingOutlined } from '@ant-design/icons';
+import { Layout, Button, Dropdown, Menu, Popconfirm, Modal, ColorPicker, Drawer } from 'antd';
+import { WalletOutlined, UserOutlined, SettingOutlined, MenuOutlined } from '@ant-design/icons';
 import * as Icons from '@ant-design/icons';
 import { Wallet, User } from '../models/types';
 import { formatCurrency } from '../utils/helpers';
@@ -49,6 +49,8 @@ const Toolbar: React.FC<Props> = ({
   const [isCategorySettingsOpen, setIsCategorySettingsOpen] = useState(false);
   const [isAppearanceOpen, setIsAppearanceOpen] = useState(false);
   const [appearanceColor, setAppearanceColor] = useState(backgroundColor);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
   const handleWalletSelect = (wallet: Wallet) => {
     onWalletChange(wallet);
@@ -138,16 +140,38 @@ const Toolbar: React.FC<Props> = ({
 
   return (
     <>
-      <Header className="bg-[var(--ml-surface)] px-6 flex justify-between items-center shadow-sm sticky top-0 z-50 border-b border-[var(--ml-border)]">
-        <div className="flex items-center gap-4">
-          <div className="text-xs uppercase tracking-[0.45em] text-gray-500">Shirant</div>
-          <div className="h-10 w-[2px] bg-gradient-to-b from-gray-200 via-gray-300 to-gray-200" />
-          <div className="text-xs uppercase tracking-[0.45em] text-gray-500">
+      <Header className="bg-[var(--ml-surface)] px-4 sm:px-6 flex justify-between items-center shadow-sm sticky top-0 z-50 border-b border-[var(--ml-border)]">
+        <div className="flex items-center gap-2 sm:gap-4">
+          {/* Mobile User Switcher */}
+          <div className="sm:hidden">
+            <Dropdown 
+              overlay={userMenu} 
+              trigger={['click']} 
+              placement="bottomLeft"
+              open={isUserMenuOpen}
+              onOpenChange={setIsUserMenuOpen}
+            >
+              <Button
+                type="text"
+                shape="circle"
+                icon={<UserOutlined />}
+                className="w-10 h-10 flex items-center justify-center hover:bg-gray-100 text-gray-500"
+              />
+            </Dropdown>
+          </div>
+
+          <div className="text-xs uppercase tracking-[0.45em] text-gray-500 hidden sm:block">Shirant</div>
+          <div className="h-10 w-[2px] bg-gradient-to-b from-gray-200 via-gray-300 to-gray-200 hidden sm:block" />
+          <div className="text-xs uppercase tracking-[0.45em] text-gray-500 hidden sm:block">
             учет расходов
+          </div>
+          <div className="text-sm uppercase tracking-[0.45em] text-gray-500 sm:hidden">
+            Shirant
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        {/* Desktop Navigation */}
+        <div className="hidden sm:flex items-center gap-4">
           <Dropdown overlay={walletMenu} trigger={['click']} placement="bottomRight">
             <Button
               type="text"
@@ -178,7 +202,114 @@ const Toolbar: React.FC<Props> = ({
             </Button>
           </Dropdown>
         </div>
+
+        {/* Mobile Navigation */}
+        <div className="sm:hidden">
+          <Button
+            type="text"
+            shape="circle"
+            icon={<MenuOutlined />}
+            className="w-10 h-10 flex items-center justify-center hover:bg-gray-100 text-gray-500"
+            onClick={() => setIsMenuOpen(true)}
+          />
+        </div>
       </Header>
+
+      {/* Mobile Drawer Menu */}
+      <Drawer
+        title="Меню"
+        placement="right"
+        onClose={() => setIsMenuOpen(false)}
+        open={isMenuOpen}
+        width="80%"
+      >
+        <div className="space-y-4">
+          {/* Wallet Selector */}
+          <div className="border-b border-gray-200 pb-4 px-4">
+            <h3 className="text-sm font-semibold text-gray-500 mb-2">Кошелек</h3>
+            {wallets.length === 0 ? (
+              <p className="text-sm text-gray-400">Нет кошельков</p>
+            ) : (
+              <Menu
+                selectedKeys={currentWallet ? [currentWallet.id] : []}
+                onClick={({ key }) => {
+                  const wallet = wallets.find(w => w.id === key);
+                  if (wallet) {
+                    onWalletChange(wallet);
+                    setIsMenuOpen(false);
+                  }
+                }}
+                className="rounded-lg bg-gray-50"
+              >
+                {wallets.map((wallet) => (
+                  <Menu.Item key={wallet.id} className="border-b border-gray-200 last:border-b-0">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="w-8 h-8 rounded-full flex items-center justify-center text-white mb-4"
+                        style={{ backgroundColor: wallet.color || '#1890ff' }}
+                      >
+                        {renderIcon(wallet.icon || 'WalletOutlined')}
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium">{wallet.name}</div>
+                        <div className="text-xs text-gray-500">{formatCurrency(wallet.balance)}</div>
+                      </div>
+                    </div>
+                  </Menu.Item>
+                ))}
+              </Menu>
+            )}
+          </div>
+
+          {/* Settings */}
+          <div className="border-b border-gray-200 pb-4 px-4">
+            <h3 className="text-sm font-semibold text-gray-500 mb-2">Настройки</h3>
+            <Menu onClick={({ key }) => {
+              switch (key) {
+                case 'wallets':
+                  setIsWalletSettingsOpen(true);
+                  break;
+                case 'categories':
+                  setIsCategorySettingsOpen(true);
+                  break;
+                case 'appearance':
+                  setAppearanceColor(backgroundColor);
+                  setIsAppearanceOpen(true);
+                  break;
+              }
+              setIsMenuOpen(false);
+            }} className="rounded-lg bg-gray-50">
+              <Menu.Item key="wallets" icon={<WalletOutlined />} className="border-b border-gray-200">
+                Кошельки
+              </Menu.Item>
+              <Menu.Item key="categories" icon={<SettingOutlined />} className="border-b border-gray-200">
+                Категории
+              </Menu.Item>
+              <Menu.Item key="appearance">
+                Цвет фона
+              </Menu.Item>
+            </Menu>
+          </div>
+
+          {/* Reset Data */}
+          <div className="px-4">
+            <h3 className="text-sm font-semibold text-gray-500 mb-2">Данные приложения</h3>
+            <Popconfirm
+              title={`Удалить все транзакции и кошельки пользователя ${currentUser}?`}
+              onConfirm={() => {
+                onResetUserData(currentUser);
+                setIsMenuOpen(false);
+              }}
+              okText="Удалить"
+              cancelText="Отмена"
+            >
+              <Button size="small" danger block>
+                Сброс данных
+              </Button>
+            </Popconfirm>
+          </div>
+        </div>
+      </Drawer>
 
       <WalletSettings
         open={isWalletSettingsOpen}
@@ -214,6 +345,8 @@ const Toolbar: React.FC<Props> = ({
         }}
         okText="Сохранить"
         cancelText="Отмена"
+        width={360}
+        centered
       >
         <div className="flex items-center gap-3">
           <ColorPicker
