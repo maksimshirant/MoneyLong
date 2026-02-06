@@ -1,4 +1,4 @@
-export type User = 'София' | 'Максим';
+export type User = string;
 
 export interface Wallet {
   id: string;

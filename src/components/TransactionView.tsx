@@ -3,7 +3,7 @@ import { Card, Radio, List, Button, Modal, Form, Select, InputNumber, Input, Dat
 import { PlusOutlined, ArrowUpOutlined, ArrowDownOutlined, CalculatorOutlined, CalendarOutlined, DeleteOutlined, MoreOutlined } from '@ant-design/icons';
 import dayjs, { Dayjs } from 'dayjs';
 import * as Icons from '@ant-design/icons';
-import { Transaction, Wallet, Category, User } from '../models/types';
+import { Transaction, Wallet, Category } from '../models/types';
 import { formatCurrency, generateId, parseAmount, evaluateExpression } from '../utils/helpers';
 
 const { TextArea } = Input;
@@ -14,7 +14,7 @@ interface Props {
   wallets: Wallet[];
   categories: Category[];
   walletId: string | null;
-  user: User;
+  user: string;
   onTransactionAdd: (transaction: Transaction) => void;
   onTransactionUpdate: (transaction: Transaction) => void;
   onTransactionDelete: (id: string) => void;
@@ -598,7 +598,7 @@ const TransactionView: React.FC<Props> = ({
                             <List.Item.Meta
                               avatar={
                                 <div
-                                  className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl"
+                                  className="w-12 h-12 ml-4 rounded-full flex items-center justify-center text-white text-xl"
                                   style={{ backgroundColor: category.color || '#1890ff' }}
                                 >
                                   {renderIcon(category.icon)}
@@ -623,7 +623,7 @@ const TransactionView: React.FC<Props> = ({
                             <div>
                               <Text
                                 strong
-                                className={`text-xl ${transaction.type === 'expense' ? 'text-red-500' : 'text-green-500'}`}
+                                className={`text-xl mr-4 ${transaction.type === 'expense' ? 'text-red-500' : 'text-green-500'}`}
                               >
                                 {transaction.type === 'expense' ? '-' : '+'}
                                 {formatCurrency(transaction.amount)}

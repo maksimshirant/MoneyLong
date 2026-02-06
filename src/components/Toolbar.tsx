@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Layout, Button, Dropdown, Menu, Popconfirm, Modal, ColorPicker, Drawer } from 'antd';
-import { WalletOutlined, UserOutlined, SettingOutlined, MenuOutlined } from '@ant-design/icons';
+import { WalletOutlined, UserOutlined, SettingOutlined, MenuOutlined, LogoutOutlined } from '@ant-design/icons';
 import * as Icons from '@ant-design/icons';
-import { Wallet, User } from '../models/types';
+import { Wallet } from '../models/types';
 import { formatCurrency } from '../utils/helpers';
 import CategorySettings from './CategorySettings';
 import { Category } from '../models/types';
 import WalletSettings from './WalletSettings';
+import { User } from 'firebase/auth';
 
 const { Header } = Layout;
 
@@ -15,17 +16,17 @@ interface Props {
   currentWallet: Wallet | null;
   wallets: Wallet[];
   categories: Category[];
-  onUserChange: (user: User) => void;
   onWalletChange: (wallet: Wallet | null) => void;
-  onWalletAdd: (wallet: Wallet, user: User) => void;
-  onWalletUpdate: (wallet: Wallet, user: User) => void;
+  onWalletAdd: (wallet: Wallet, user: string) => void;
+  onWalletUpdate: (wallet: Wallet, user: string) => void;
   onWalletDelete: (id: string) => void;
   onCategoryAdd: (category: Category) => void;
   onCategoryUpdate: (category: Category) => void;
   onCategoryDelete: (id: string) => void;
-  onResetUserData: (user: User) => void;
+  onResetUserData: () => void;
   backgroundColor: string;
-  onBackgroundChange: (user: User, color: string) => void;
+  onBackgroundChange: (user: string, color: string) => void;
+  onLogout: () => void;
 }
 
 const Toolbar: React.FC<Props> = ({
@@ -33,7 +34,6 @@ const Toolbar: React.FC<Props> = ({
   currentWallet,
   wallets,
   categories,
-  onUserChange,
   onWalletChange,
   onWalletAdd,
   onWalletUpdate,
@@ -44,13 +44,13 @@ const Toolbar: React.FC<Props> = ({
   onResetUserData,
   backgroundColor,
   onBackgroundChange,
+  onLogout,
 }) => {
   const [isWalletSettingsOpen, setIsWalletSettingsOpen] = useState(false);
   const [isCategorySettingsOpen, setIsCategorySettingsOpen] = useState(false);
   const [isAppearanceOpen, setIsAppearanceOpen] = useState(false);
   const [appearanceColor, setAppearanceColor] = useState(backgroundColor);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
   const handleWalletSelect = (wallet: Wallet) => {
     onWalletChange(wallet);
@@ -115,8 +115,8 @@ const Toolbar: React.FC<Props> = ({
       <Menu.ItemGroup title="Данные приложения:">
         <Menu.Item key="reset">
         <Popconfirm
-          title={`Удалить все транзакции и кошельки пользователя ${currentUser}?`}
-          onConfirm={() => onResetUserData(currentUser)}
+          title="Удалить все транзакции и кошельки?"
+          onConfirm={onResetUserData}
           okText="Удалить"
           cancelText="Отмена"
         >
@@ -124,17 +124,12 @@ const Toolbar: React.FC<Props> = ({
         </Popconfirm>
         </Menu.Item>
       </Menu.ItemGroup>
-    </Menu>
-  );
-
-  const userMenu = (
-    <Menu selectedKeys={[currentUser]} className="rounded-lg">
-      <Menu.Item key="София" onClick={() => onUserChange('София')}>
-        София
-      </Menu.Item>
-      <Menu.Item key="Максим" onClick={() => onUserChange('Максим')}>
-        Максим
-      </Menu.Item>
+      <Menu.Divider />
+      <Menu.ItemGroup title="Аккаунт">
+        <Menu.Item key="logout" icon={<LogoutOutlined />} onClick={onLogout}>
+          Выйти
+        </Menu.Item>
+      </Menu.ItemGroup>
     </Menu>
   );
 
@@ -142,24 +137,6 @@ const Toolbar: React.FC<Props> = ({
     <>
       <Header className="bg-[var(--ml-surface)] px-4 sm:px-6 flex justify-between items-center shadow-sm sticky top-0 z-50 border-b border-[var(--ml-border)]">
         <div className="flex items-center gap-2 sm:gap-4">
-          {/* Mobile User Switcher */}
-          <div className="sm:hidden">
-            <Dropdown 
-              overlay={userMenu} 
-              trigger={['click']} 
-              placement="bottomLeft"
-              open={isUserMenuOpen}
-              onOpenChange={setIsUserMenuOpen}
-            >
-              <Button
-                type="text"
-                shape="circle"
-                icon={<UserOutlined />}
-                className="w-10 h-10 flex items-center justify-center hover:bg-gray-100 text-gray-500"
-              />
-            </Dropdown>
-          </div>
-
           <div className="text-xs uppercase tracking-[0.45em] text-gray-500 hidden sm:block">Shirant</div>
           <div className="h-10 w-[2px] bg-gradient-to-b from-gray-200 via-gray-300 to-gray-200 hidden sm:block" />
           <div className="text-xs uppercase tracking-[0.45em] text-gray-500 hidden sm:block">
@@ -192,13 +169,13 @@ const Toolbar: React.FC<Props> = ({
             />
           </Dropdown>
 
-          <Dropdown overlay={userMenu} trigger={['click']} placement="bottomRight">
+          <Dropdown overlay={settingsMenu} trigger={['click']} placement="bottomRight">
             <Button
               type="text"
               className="h-10 flex items-center gap-2 hover:bg-gray-100 text-gray-500 text-xs uppercase tracking-[0.12em]"
             >
               <UserOutlined />
-              <span className="font-semibold">{currentUser}</span>
+              <span className="font-semibold">{currentUser.displayName || currentUser.email}</span>
             </Button>
           </Dropdown>
         </div>
@@ -276,6 +253,9 @@ const Toolbar: React.FC<Props> = ({
                   setAppearanceColor(backgroundColor);
                   setIsAppearanceOpen(true);
                   break;
+                case 'logout':
+                  onLogout();
+                  break;
               }
               setIsMenuOpen(false);
             }} className="rounded-lg bg-gray-50">
@@ -295,9 +275,9 @@ const Toolbar: React.FC<Props> = ({
           <div className="px-4">
             <h3 className="text-sm font-semibold text-gray-500 mb-2">Данные приложения</h3>
             <Popconfirm
-              title={`Удалить все транзакции и кошельки пользователя ${currentUser}?`}
+              title="Удалить все транзакции и кошельки?"
               onConfirm={() => {
-                onResetUserData(currentUser);
+                onResetUserData();
                 setIsMenuOpen(false);
               }}
               okText="Удалить"
@@ -308,6 +288,22 @@ const Toolbar: React.FC<Props> = ({
               </Button>
             </Popconfirm>
           </div>
+
+          {/* Logout */}
+          <div className="px-4">
+            <h3 className="text-sm font-semibold text-gray-500 mb-2">Аккаунт</h3>
+            <Button
+              size="small"
+              block
+              icon={<LogoutOutlined />}
+              onClick={() => {
+                onLogout();
+                setIsMenuOpen(false);
+              }}
+            >
+              Выйти
+            </Button>
+          </div>
         </div>
       </Drawer>
 
@@ -316,10 +312,10 @@ const Toolbar: React.FC<Props> = ({
         onClose={() => setIsWalletSettingsOpen(false)}
         wallets={wallets}
         onAdd={(wallet) => {
-          onWalletAdd(wallet, currentUser);
+          onWalletAdd(wallet, currentUser.uid);
         }}
         onUpdate={(wallet) => {
-          onWalletUpdate(wallet, currentUser);
+          onWalletUpdate(wallet, currentUser.uid);
         }}
         onDelete={(id) => {
           onWalletDelete(id);
@@ -340,7 +336,7 @@ const Toolbar: React.FC<Props> = ({
         open={isAppearanceOpen}
         onCancel={() => setIsAppearanceOpen(false)}
         onOk={() => {
-          onBackgroundChange(currentUser, appearanceColor);
+          onBackgroundChange(currentUser.uid, appearanceColor);
           setIsAppearanceOpen(false);
         }}
         okText="Сохранить"
