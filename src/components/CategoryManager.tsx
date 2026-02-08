@@ -55,7 +55,7 @@ const CategoryManager: React.FC<Props> = ({ categories, onAdd, onDelete }) => {
     >
       <Space wrap>
         {categories.length === 0 ? (
-          <div style={{ color: '#999' }}>Нет категорий. Добавьте первую категорию.</div>
+          <div style={{ color: 'var(--ml-muted)' }}>Нет категорий. Добавьте первую категорию.</div>
         ) : (
           categories.map((category) => (
             <div key={category.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>

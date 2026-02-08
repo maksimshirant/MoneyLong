@@ -27,7 +27,7 @@ const TransactionList: React.FC<Props> = ({ transactions, wallets, categories, o
 
   const getCategoryName = (categoryId: string) => {
     const category = categories.find((c) => c.id === categoryId);
-    return category ? { name: category.name, color: category.color } : { name: 'Без категории', color: '#999' };
+    return category ? { name: category.name, color: category.color } : { name: 'Без категории', color: 'var(--ml-muted)' };
   };
 
   const groupedByDate = useMemo(() => {
@@ -67,10 +67,28 @@ const TransactionList: React.FC<Props> = ({ transactions, wallets, categories, o
       title="История транзакций"
       extra={
         <Space>
-          <Tag color="red" style={{ fontSize: 14, padding: '4px 12px' }}>
+          <Tag
+            style={{
+              fontSize: 14,
+              padding: '4px 12px',
+              background: 'var(--ml-surface-2)',
+              borderColor: 'var(--ml-border)',
+              color: 'var(--ml-danger)',
+              borderRadius: 999,
+            }}
+          >
             Расходы: {formatCurrency(totalExpenses)}
           </Tag>
-          <Tag color="green" style={{ fontSize: 14, padding: '4px 12px' }}>
+          <Tag
+            style={{
+              fontSize: 14,
+              padding: '4px 12px',
+              background: 'var(--ml-surface-2)',
+              borderColor: 'var(--ml-border)',
+              color: 'var(--ml-success)',
+              borderRadius: 999,
+            }}
+          >
             Доходы: {formatCurrency(totalIncome)}
           </Tag>
         </Space>
@@ -80,7 +98,7 @@ const TransactionList: React.FC<Props> = ({ transactions, wallets, categories, o
         dataSource={Object.entries(groupedByDate)}
         renderItem={([date, dateTransactions]) => (
           <div key={date} style={{ marginBottom: 24 }}>
-            <Text strong style={{ fontSize: 16, color: '#666' }}>
+            <Text strong style={{ fontSize: 16, color: 'var(--ml-muted)' }}>
               {date}
             </Text>
             <List
@@ -91,10 +109,11 @@ const TransactionList: React.FC<Props> = ({ transactions, wallets, categories, o
                 return (
                   <List.Item
                     style={{
-                      backgroundColor: '#fafafa',
+                      backgroundColor: 'var(--ml-surface-2)',
                       marginTop: 8,
-                      borderRadius: 4,
+                      borderRadius: 12,
                       padding: '12px 16px',
+                      border: '1px solid var(--ml-border)',
                     }}
                     actions={[
                       <Popconfirm
@@ -113,7 +132,7 @@ const TransactionList: React.FC<Props> = ({ transactions, wallets, categories, o
                         <div
                           style={{
                             fontSize: 24,
-                            color: isExpense ? '#ff4d4f' : '#52c41a',
+                            color: isExpense ? 'var(--ml-danger)' : 'var(--ml-success)',
                           }}
                         >
                           {isExpense ? <ArrowDownOutlined /> : <ArrowUpOutlined />}
@@ -128,7 +147,7 @@ const TransactionList: React.FC<Props> = ({ transactions, wallets, categories, o
                       description={
                         <div>
                           {transaction.comment && (
-                            <div style={{ marginBottom: 4, color: '#666' }}>
+                            <div style={{ marginBottom: 4, color: 'var(--ml-muted)' }}>
                               {transaction.comment}
                             </div>
                           )}
@@ -136,7 +155,7 @@ const TransactionList: React.FC<Props> = ({ transactions, wallets, categories, o
                             strong
                             style={{
                               fontSize: 18,
-                              color: isExpense ? '#ff4d4f' : '#52c41a',
+                              color: isExpense ? 'var(--ml-danger)' : 'var(--ml-success)',
                             }}
                           >
                             {isExpense ? '-' : '+'}

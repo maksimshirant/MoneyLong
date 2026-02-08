@@ -45,7 +45,7 @@ const CategorySettings: React.FC<Props> = ({
   const handleAdd = (type: 'expense' | 'income') => {
     setEditingCategory(null);
     form.resetFields();
-    form.setFieldsValue({ type, color: '#1890ff' });
+    form.setFieldsValue({ type, color: '#d68c1e' });
     setIsEditModalOpen(true);
   };
 
@@ -89,18 +89,18 @@ const CategorySettings: React.FC<Props> = ({
   const renderCategoryList = (cats: Category[]) => (
     <div className="space-y-2">
       {cats.length === 0 ? (
-        <div className="text-gray-400 text-center py-4">Нет категорий</div>
+        <div className="text-[var(--ml-muted)] text-center py-4">Нет категорий</div>
       ) : (
         cats.map((category) => (
           <div
             key={category.id}
-            className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+            className="ml-option-item flex items-center justify-between p-3 cursor-pointer"
             onClick={() => handleEdit(category)}
           >
             <div className="flex items-center gap-3">
               <div
-                className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl"
-                style={{ backgroundColor: category.color || '#1890ff' }}
+                className="w-12 h-12 rounded-full flex items-center justify-center text-[var(--ml-accent-text)] text-xl"
+                style={{ backgroundColor: category.color || 'var(--ml-accent)' }}
               >
                 {renderIcon(category.icon)}
               </div>
@@ -129,6 +129,7 @@ const CategorySettings: React.FC<Props> = ({
         className="rounded-xl"
       >
         <Tabs
+          className="ml-tight-tabs"
           items={[
             {
               key: 'expense',
@@ -137,7 +138,7 @@ const CategorySettings: React.FC<Props> = ({
                 <div className="space-y-4">
                   <Button
                     type="primary"
-                    className="w-full"
+                    className="w-full ml-btn-primary"
                     onClick={() => handleAdd('expense')}
                   >
                     Добавить категорию расходов
@@ -153,7 +154,7 @@ const CategorySettings: React.FC<Props> = ({
                 <div className="space-y-4">
                   <Button
                     type="primary"
-                    className="w-full"
+                    className="w-full ml-btn-primary"
                     onClick={() => handleAdd('income')}
                   >
                     Добавить категорию доходов
@@ -196,7 +197,7 @@ const CategorySettings: React.FC<Props> = ({
           <Button key="cancel" onClick={() => setIsEditModalOpen(false)}>
             Отмена
           </Button>,
-          <Button key="submit" type="primary" onClick={handleSubmit}>
+          <Button key="submit" type="primary" className="ml-btn-primary" onClick={handleSubmit}>
             {editingCategory ? 'Сохранить' : 'Добавить'}
           </Button>,
         ].filter(Boolean)}
@@ -218,8 +219,8 @@ const CategorySettings: React.FC<Props> = ({
                 return (
                   <Button
                     key={icon.value}
-                    type={isActive ? 'primary' : 'default'}
-                    className="w-10 h-10 flex items-center justify-center"
+                    type="default"
+                    className={`ml-icon-option ${isActive ? 'is-selected' : ''}`}
                     onClick={() => form.setFieldsValue({ icon: icon.value })}
                     title={icon.label}
                   >

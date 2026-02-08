@@ -46,7 +46,7 @@ const CategoryEditor: React.FC<Props> = ({ categories, type, onAdd, onUpdate, on
   const handleAdd = () => {
     setEditingCategory(null);
     form.resetFields();
-    form.setFieldsValue({ type, color: '#1890ff' });
+    form.setFieldsValue({ type, color: '#d68c1e' });
     setIsModalOpen(true);
   };
 
@@ -101,7 +101,7 @@ const CategoryEditor: React.FC<Props> = ({ categories, type, onAdd, onUpdate, on
       >
         <Space wrap>
           {filteredCategories.length === 0 ? (
-            <div style={{ color: '#999' }}>Нет категорий. Добавьте первую категорию.</div>
+            <div style={{ color: 'var(--ml-muted)' }}>Нет категорий. Добавьте первую категорию.</div>
           ) : (
             filteredCategories.map((category) => (
               <div key={category.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>

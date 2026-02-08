@@ -12,9 +12,7 @@ import {
   deleteTransaction,
   updateTransaction,
   getTransaction,
-  deleteUserData,
-  saveUserSettings,
-  loadUserSettings
+  deleteUserData
 } from './utils/firestore';
 import { Wallet, Category, Transaction } from './models/types';
 import Toolbar from './components/Toolbar';
@@ -31,7 +29,6 @@ const App: React.FC = () => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [backgroundColor, setBackgroundColor] = useState<string>('#eaf3fb');
 
   // Проверка статуса авторизации
   useEffect(() => {
@@ -47,12 +44,6 @@ const App: React.FC = () => {
   useEffect(() => {
     if (currentUser) {
       loadUserData(currentUser.uid);
-      loadUserSettings(currentUser.uid).then(settings => {
-        if (settings.backgroundColor) {
-          setBackgroundColor(settings.backgroundColor);
-          document.documentElement.style.setProperty('--ml-bg', settings.backgroundColor);
-        }
-      });
     }
   }, [currentUser]);
 
@@ -71,17 +62,6 @@ const App: React.FC = () => {
     } catch (error: any) {
       console.error('Ошибка загрузки данных пользователя:', error);
       message.error('Не удалось загрузить данные');
-    }
-  };
-
-  const handleBackgroundChange = async (userId: string, color: string) => {
-    try {
-      await saveUserSettings(userId, { backgroundColor: color });
-      setBackgroundColor(color);
-      document.documentElement.style.setProperty('--ml-bg', color);
-    } catch (error: any) {
-      console.error('Ошибка сохранения настроек:', error);
-      message.error('Не удалось сохранить настройки');
     }
   };
 
@@ -254,7 +234,7 @@ const App: React.FC = () => {
 
   if (isLoading) {
     return (
-      <Layout className="min-h-screen bg-[var(--ml-bg)]">
+      <Layout className="min-h-screen bg-transparent">
         <Content className="p-6 flex justify-center items-center min-h-screen">
           <Spin size="large" tip="Загрузка..." />
         </Content>
@@ -267,7 +247,7 @@ const App: React.FC = () => {
   }
 
   return (
-    <Layout className="min-h-screen bg-[var(--ml-bg)]">
+    <Layout className="min-h-screen bg-transparent">
       <Toolbar
         currentUser={currentUser}
         currentWallet={currentWallet}
@@ -281,8 +261,6 @@ const App: React.FC = () => {
         onCategoryUpdate={handleUpdateCategory}
         onCategoryDelete={handleDeleteCategory}
         onResetUserData={handleResetUserData}
-        backgroundColor={backgroundColor}
-        onBackgroundChange={handleBackgroundChange}
         onLogout={handleLogout}
       />
       <Content className="p-4 sm:p-6 max-w-7xl mx-auto w-full pb-24 sm:pb-6">
@@ -300,7 +278,7 @@ const App: React.FC = () => {
           />
         ) : (
           <div className="text-center py-16">
-            <p className="text-lg text-gray-500">
+            <p className="text-lg text-[var(--ml-muted)]">
               Выберите или создайте кошелек для начала работы
             </p>
           </div>

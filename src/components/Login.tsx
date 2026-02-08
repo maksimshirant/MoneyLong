@@ -40,8 +40,8 @@ const Login: React.FC<Props> = ({ onLogin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--ml-bg)] flex items-center justify-center p-4">
-      <Card className="w-full max-w-md shadow-lg">
+    <div className="min-h-screen bg-transparent flex items-center justify-center p-4">
+      <Card className="w-full max-w-md ml-card">
         <div className="text-center mb-6">
           <Title level={2} className="mb-0">
             <UserOutlined /> MoneyLong
@@ -64,7 +64,7 @@ const Login: React.FC<Props> = ({ onLogin }) => {
                 ]}
               >
                 <Input
-                  prefix={<MailOutlined className="text-gray-400" />}
+                  prefix={<MailOutlined className="text-[var(--ml-muted)]" />}
                   placeholder="Email"
                 />
               </Form.Item>
@@ -74,7 +74,7 @@ const Login: React.FC<Props> = ({ onLogin }) => {
                 rules={[{ required: true, message: 'Пожалуйста, введите пароль' }]}
               >
                 <Input.Password
-                  prefix={<LockOutlined className="text-gray-400" />}
+                  prefix={<LockOutlined className="text-[var(--ml-muted)]" />}
                   placeholder="Пароль"
                 />
               </Form.Item>
@@ -85,7 +85,7 @@ const Login: React.FC<Props> = ({ onLogin }) => {
                   htmlType="submit"
                   loading={loading}
                   block
-                  className="h-12 text-base"
+                  className="h-12 text-base ml-btn-primary"
                 >
                   Войти
                 </Button>
@@ -104,7 +104,7 @@ const Login: React.FC<Props> = ({ onLogin }) => {
                 rules={[{ required: true, message: 'Пожалуйста, введите ваше имя' }]}
               >
                 <Input
-                  prefix={<UserOutlined className="text-gray-400" />}
+                  prefix={<UserOutlined className="text-[var(--ml-muted)]" />}
                   placeholder="Ваше имя"
                 />
               </Form.Item>
@@ -117,7 +117,7 @@ const Login: React.FC<Props> = ({ onLogin }) => {
                 ]}
               >
                 <Input
-                  prefix={<MailOutlined className="text-gray-400" />}
+                  prefix={<MailOutlined className="text-[var(--ml-muted)]" />}
                   placeholder="Email"
                 />
               </Form.Item>
@@ -130,7 +130,7 @@ const Login: React.FC<Props> = ({ onLogin }) => {
                 ]}
               >
                 <Input.Password
-                  prefix={<LockOutlined className="text-gray-400" />}
+                  prefix={<LockOutlined className="text-[var(--ml-muted)]" />}
                   placeholder="Пароль"
                 />
               </Form.Item>
@@ -141,7 +141,7 @@ const Login: React.FC<Props> = ({ onLogin }) => {
                   htmlType="submit"
                   loading={loading}
                   block
-                  className="h-12 text-base"
+                  className="h-12 text-base ml-btn-primary"
                 >
                   Зарегистрироваться
                 </Button>

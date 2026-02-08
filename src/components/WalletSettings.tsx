@@ -31,7 +31,7 @@ const WalletSettings: React.FC<Props> = ({ open, onClose, wallets, onAdd, onUpda
     setEditingWallet(wallet);
     form.setFieldsValue({
       name: wallet.name,
-      color: wallet.color || '#1890ff',
+      color: wallet.color || '#d68c1e',
       icon: wallet.icon || 'WalletOutlined',
     });
     setIsEditModalOpen(true);
@@ -40,7 +40,7 @@ const WalletSettings: React.FC<Props> = ({ open, onClose, wallets, onAdd, onUpda
   const handleAdd = () => {
     setEditingWallet(null);
     form.resetFields();
-    form.setFieldsValue({ color: '#1890ff', icon: 'WalletOutlined', balance: 0 });
+    form.setFieldsValue({ color: '#d68c1e', icon: 'WalletOutlined', balance: 0 });
     setIsEditModalOpen(true);
   };
 
@@ -107,29 +107,29 @@ const WalletSettings: React.FC<Props> = ({ open, onClose, wallets, onAdd, onUpda
         className="rounded-xl"
       >
         <div className="space-y-4">
-          <Button type="primary" className="w-full" onClick={handleAdd}>
+          <Button type="primary" className="w-full ml-btn-primary" onClick={handleAdd}>
             Добавить кошелек
           </Button>
           {wallets.length === 0 ? (
-            <div className="text-gray-400 text-center py-4">Нет кошельков</div>
+            <div className="text-[var(--ml-muted)] text-center py-4">Нет кошельков</div>
           ) : (
             <div className="space-y-2">
               {wallets.map((wallet) => (
                 <div
                   key={wallet.id}
-                  className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+                  className="ml-option-item flex items-center justify-between p-3 cursor-pointer"
                   onClick={() => handleEdit(wallet)}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl"
-                      style={{ backgroundColor: wallet.color || '#1890ff' }}
+                      className="w-12 h-12 rounded-full flex items-center justify-center text-[var(--ml-accent-text)] text-xl"
+                      style={{ backgroundColor: wallet.color || 'var(--ml-accent)' }}
                     >
                       {renderIcon(wallet.icon || 'WalletOutlined')}
                     </div>
                     <div>
                       <div className="font-medium">{wallet.name}</div>
-                      <Text className="text-gray-500 text-sm">{formatCurrency(wallet.balance)}</Text>
+                      <Text className="text-[var(--ml-muted)] text-sm">{formatCurrency(wallet.balance)}</Text>
                     </div>
                   </div>
                 </div>
@@ -169,7 +169,7 @@ const WalletSettings: React.FC<Props> = ({ open, onClose, wallets, onAdd, onUpda
           <Button key="cancel" onClick={() => setIsEditModalOpen(false)}>
             Отмена
           </Button>,
-          <Button key="submit" type="primary" onClick={handleSubmit}>
+          <Button key="submit" type="primary" className="ml-btn-primary" onClick={handleSubmit}>
             {editingWallet ? 'Сохранить' : 'Добавить'}
           </Button>,
         ].filter(Boolean)}
@@ -214,8 +214,8 @@ const WalletSettings: React.FC<Props> = ({ open, onClose, wallets, onAdd, onUpda
                 return (
                   <Button
                     key={icon.value}
-                    type={isActive ? 'primary' : 'default'}
-                    className="w-10 h-10 flex items-center justify-center"
+                    type="default"
+                    className={`ml-icon-option ${isActive ? 'is-selected' : ''}`}
                     onClick={() => form.setFieldsValue({ icon: icon.value })}
                     title={icon.label}
                   >

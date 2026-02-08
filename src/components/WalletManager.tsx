@@ -50,13 +50,22 @@ const WalletManager: React.FC<Props> = ({ wallets, onAdd, onDelete }) => {
       style={{ marginBottom: 16 }}
     >
       <div style={{ marginBottom: 16 }}>
-        <Tag color="blue" style={{ fontSize: 16, padding: '4px 12px' }}>
+        <Tag
+          style={{
+            fontSize: 16,
+            padding: '4px 12px',
+            background: 'var(--ml-surface-2)',
+            borderColor: 'var(--ml-border)',
+            color: 'var(--ml-text)',
+            borderRadius: 999,
+          }}
+        >
           Общий баланс: {formatCurrency(totalBalance)}
         </Tag>
       </div>
       <Space direction="vertical" style={{ width: '100%' }} size="middle">
         {wallets.length === 0 ? (
-          <div style={{ textAlign: 'center', color: '#999', padding: 20 }}>
+          <div style={{ textAlign: 'center', color: 'var(--ml-muted)', padding: 20 }}>
             Нет кошельков. Добавьте первый кошелек.
           </div>
         ) : (
@@ -65,14 +74,14 @@ const WalletManager: React.FC<Props> = ({ wallets, onAdd, onDelete }) => {
               key={wallet.id}
               size="small"
               style={{
-                backgroundColor: wallet.balance >= 0 ? '#f6ffed' : '#fff1f0',
-                borderColor: wallet.balance >= 0 ? '#b7eb8f' : '#ffccc7',
+                backgroundColor: 'var(--ml-surface-2)',
+                borderColor: wallet.balance >= 0 ? 'var(--ml-success)' : 'var(--ml-danger)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: 16 }}>{wallet.name}</div>
-                  <div style={{ fontSize: 18, fontWeight: 'bold', color: wallet.balance >= 0 ? '#52c41a' : '#ff4d4f' }}>
+                  <div style={{ fontSize: 18, fontWeight: 'bold', color: wallet.balance >= 0 ? 'var(--ml-success)' : 'var(--ml-danger)' }}>
                     {formatCurrency(wallet.balance)}
                   </div>
                 </div>

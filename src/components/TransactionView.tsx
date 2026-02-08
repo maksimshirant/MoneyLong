@@ -90,7 +90,6 @@ const TransactionView: React.FC<Props> = ({
     );
   }
 
-  const currentWallet = wallets.find((w) => w.id === walletId);
   let filteredTransactions = transactions.filter(
     (t) => t.walletId === walletId && t.type === transactionType
   );
@@ -240,7 +239,7 @@ const TransactionView: React.FC<Props> = ({
 
   const getCategoryName = (categoryId: string) => {
     const category = categories.find((c) => c.id === categoryId);
-    return category ? { name: category.name, color: category.color, icon: category.icon } : { name: 'Без категории', color: '#999', icon: undefined };
+    return category ? { name: category.name, color: category.color, icon: category.icon } : { name: 'Без категории', color: 'var(--ml-muted)', icon: undefined };
   };
 
   const renderIcon = (iconName?: string) => {
@@ -266,10 +265,10 @@ const TransactionView: React.FC<Props> = ({
       <div className="mb-3">
         <Text strong>Калькулятор</Text>
       </div>
-      <div className="mb-3 p-3 bg-gray-100 rounded-lg text-right min-h-[60px] flex flex-col justify-center">
-        <Text className="text-sm text-gray-600">{calcValue}</Text>
+      <div className="mb-3 p-3 bg-[var(--ml-surface-2)] rounded-lg text-right min-h-[60px] flex flex-col justify-center border border-[var(--ml-border)]">
+        <Text className="text-sm text-[var(--ml-muted)]">{calcValue}</Text>
         {calcResult !== null && (
-          <Text strong className="text-blue-600 text-lg">
+          <Text strong className="text-[var(--ml-accent)] text-lg">
             = {formatCurrency(calcResult)}
           </Text>
         )}
@@ -368,13 +367,12 @@ const TransactionView: React.FC<Props> = ({
         <div className="flex justify-center mb-4">
           {dateFilter !== 'all' && (
             <div>
-              <Text className="text-gray-600">
+              <Text className="text-[var(--ml-muted)]">
                 {transactionType === 'expense' ? 'Всего потрачено: ' : 'Всего получено: '}
               </Text>
               <Text
                 strong
-                className="text-base ml-2"
-                style={{ color: currentWallet?.color || '#1890ff' }}
+                className="text-base ml-2 text-[var(--ml-text)]"
               >
                 {formatCurrency(total)}
               </Text>
@@ -396,16 +394,16 @@ const TransactionView: React.FC<Props> = ({
 
               return (
                 <div key={dateKey} className="space-y-2">
-                  <div className="flex justify-between items-center pb-1 border-b border-gray-200">
+                  <div className="flex justify-between items-center pb-1 border-b border-[var(--ml-border)]">
                     <div>
                       <Text strong className="text-sm">
                         {date.format('D MMMM')}
                       </Text>
-                      <Text className="text-gray-500 ml-2 text-xs">
+                      <Text className="text-[var(--ml-muted)] ml-2 text-xs">
                         {dayTransactions.length} {dayTransactions.length === 1 ? 'транзакция' : 'транзакций'}
                       </Text>
                     </div>
-                    <Text strong className="text-xs text-gray-500">
+                    <Text strong className="text-xs text-[var(--ml-muted)]">
                       {formatCurrency(dayTotal)}
                     </Text>
                   </div>
@@ -417,14 +415,14 @@ const TransactionView: React.FC<Props> = ({
 
                       return (
                         <List.Item
-                          className="bg-gray-50 rounded-lg mb-2 p-4 cursor-pointer transition-all hover:bg-gray-100"
+                          className="ml-option-item mb-2 p-4 cursor-pointer"
                           onClick={() => handleEditClick(transaction)}
                         >
                           <List.Item.Meta
                             avatar={
                               <div
                                 className="w-8 h-8 ml-3 rounded-full flex items-center justify-center text-white text-sm"
-                                style={{ backgroundColor: category.color || '#1890ff' }}
+                                style={{ backgroundColor: category.color || 'var(--ml-accent)' }}
                               >
                                 {renderIcon(category.icon)}
                               </div>
@@ -436,7 +434,7 @@ const TransactionView: React.FC<Props> = ({
                             }
                             description={
                               transaction.comment && (
-                                <Text className="text-gray-500 text-xs">
+                                <Text className="text-[var(--ml-muted)] text-xs">
                                   {transaction.comment}
                                 </Text>
                               )
@@ -445,7 +443,7 @@ const TransactionView: React.FC<Props> = ({
                           <div>
                             <Text
                               strong
-                              className={`text-sm mr-3 ${transaction.type === 'expense' ? 'text-red-500' : 'text-green-500'}`}
+                              className="text-sm mr-3 text-[var(--ml-text)]"
                             >
                               {transaction.type === 'expense' ? '-' : '+'}
                               {formatCurrency(transaction.amount)}
@@ -464,7 +462,7 @@ const TransactionView: React.FC<Props> = ({
 
       {/* Desktop: Original card with container */}
       <div className="hidden sm:block">
-        <Card className="card mx-2 sm:mx-0">
+        <Card className="ml-card mx-2 sm:mx-0">
           {/* Заголовок с выбором типа и фильтрами */}
           <div className="mb-6">
             <div className="flex justify-center mb-4">
@@ -535,16 +533,15 @@ const TransactionView: React.FC<Props> = ({
           </div>
 
           {/* Итоги и добавление */}
-          <div className="flex flex-col sm:flex-row justify-between items-center mb-6 pb-4 border-b border-gray-200 gap-4">
+          <div className="flex flex-col sm:flex-row justify-between items-center mb-6 pb-4 border-b border-[var(--ml-border)] gap-4">
             {dateFilter !== 'all' ? (
               <div>
-                <Text className="text-gray-600">
+                <Text className="text-[var(--ml-muted)]">
                   {transactionType === 'expense' ? 'Всего потрачено: ' : 'Всего получено: '}
                 </Text>
                 <Text
                   strong
-                  className="text-base ml-2"
-                  style={{ color: currentWallet?.color || '#1890ff' }}
+                  className="text-base ml-2 text-[var(--ml-text)]"
                 >
                   {formatCurrency(total)}
                 </Text>
@@ -571,16 +568,16 @@ const TransactionView: React.FC<Props> = ({
 
                 return (
                   <div key={dateKey} className="space-y-3">
-                    <div className="flex justify-between items-center pb-2 border-b border-gray-200">
+                    <div className="flex justify-between items-center pb-2 border-b border-[var(--ml-border)]">
                       <div>
                         <Text strong className="text-lg">
                           {date.format('D MMMM')}
                         </Text>
-                        <Text className="text-gray-500 ml-2">
+                        <Text className="text-[var(--ml-muted)] ml-2">
                           {dayTransactions.length} {dayTransactions.length === 1 ? 'транзакция' : 'транзакций'}
                         </Text>
                       </div>
-                      <Text strong className="text-xs text-gray-500">
+                      <Text strong className="text-xs text-[var(--ml-muted)]">
                         {formatCurrency(dayTotal)}
                       </Text>
                     </div>
@@ -592,14 +589,14 @@ const TransactionView: React.FC<Props> = ({
 
                         return (
                           <List.Item
-                            className="bg-gray-50 rounded-lg mb-2 p-4 cursor-pointer transition-all hover:bg-gray-100 hover:shadow-sm"
+                            className="ml-option-item mb-2 p-4 cursor-pointer"
                             onClick={() => handleEditClick(transaction)}
                           >
                             <List.Item.Meta
                               avatar={
                                 <div
                                   className="w-12 h-12 ml-4 rounded-full flex items-center justify-center text-white text-xl"
-                                  style={{ backgroundColor: category.color || '#1890ff' }}
+                                  style={{ backgroundColor: category.color || 'var(--ml-accent)' }}
                                 >
                                   {renderIcon(category.icon)}
                                 </div>
@@ -608,14 +605,14 @@ const TransactionView: React.FC<Props> = ({
                                 <div className="flex items-center gap-2">
                                   <Text strong>{category.name}</Text>
                                   {transaction.comment && (
-                                    <Text className="text-gray-500 text-sm">
+                                    <Text className="text-[var(--ml-muted)] text-sm">
                                       {transaction.comment}
                                     </Text>
                                   )}
                                 </div>
                               }
                               description={
-                                <Text className="text-gray-500 text-sm">
+                                <Text className="text-[var(--ml-muted)] text-sm">
                                   {dayjs(transaction.date).format('HH:mm')}
                                 </Text>
                               }
@@ -623,7 +620,7 @@ const TransactionView: React.FC<Props> = ({
                             <div>
                               <Text
                                 strong
-                                className={`text-xl mr-4 ${transaction.type === 'expense' ? 'text-red-500' : 'text-green-500'}`}
+                                className="text-xl mr-4 text-[var(--ml-text)]"
                               >
                                 {transaction.type === 'expense' ? '-' : '+'}
                                 {formatCurrency(transaction.amount)}
@@ -648,7 +645,7 @@ const TransactionView: React.FC<Props> = ({
           icon={<PlusOutlined />}
           size="large"
           style={{ width: '56px', height: '56px', borderRadius: '50%', minWidth: '56px' }}
-          className="shadow-lg"
+          className="ml-fab"
           onClick={handleAddClick}
         />
       </div>
@@ -754,10 +751,10 @@ const TransactionView: React.FC<Props> = ({
             <div className="mb-3">
               <Text strong>Калькулятор</Text>
             </div>
-            <div className="mb-3 p-3 bg-gray-100 rounded-lg text-right min-h-[60px] flex flex-col justify-center">
-              <Text className="text-sm text-gray-600">{calcValue}</Text>
+            <div className="mb-3 p-3 bg-[var(--ml-surface-2)] rounded-lg text-right min-h-[60px] flex flex-col justify-center border border-[var(--ml-border)]">
+              <Text className="text-sm text-[var(--ml-muted)]">{calcValue}</Text>
               {calcResult !== null && (
-                <Text strong className="text-blue-600 text-lg">
+                <Text strong className="text-[var(--ml-accent)] text-lg">
                   = {formatCurrency(calcResult)}
                 </Text>
               )}

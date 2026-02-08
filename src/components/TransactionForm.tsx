@@ -128,17 +128,17 @@ const TransactionForm: React.FC<Props> = ({
         </Form.Item>
 
         {currentWallet && (
-          <div style={{ marginBottom: 16, padding: 12, backgroundColor: '#f5f5f5', borderRadius: 4 }}>
+          <div style={{ marginBottom: 16, padding: 12, backgroundColor: 'var(--ml-surface-2)', borderRadius: 12, border: '1px solid var(--ml-border)' }}>
             <Text>
               Текущий баланс: <strong>{formatCurrency(currentWallet.balance)}</strong>
               {selectedType === 'expense' && (
-                <span style={{ color: '#ff4d4f' }}>
+                <span style={{ color: 'var(--ml-danger)' }}>
                   {' → '}
                   {formatCurrency(currentWallet.balance - (form.getFieldValue('amount') || 0))}
                 </span>
               )}
               {selectedType === 'income' && (
-                <span style={{ color: '#52c41a' }}>
+                <span style={{ color: 'var(--ml-success)' }}>
                   {' → '}
                   {formatCurrency(currentWallet.balance + (form.getFieldValue('amount') || 0))}
                 </span>
@@ -161,7 +161,7 @@ const TransactionForm: React.FC<Props> = ({
           </Select>
         </Form.Item>
 
-        <Card size="small" style={{ marginBottom: 16, backgroundColor: '#fafafa' }}>
+        <Card size="small" style={{ marginBottom: 16, backgroundColor: 'var(--ml-surface-2)', borderColor: 'var(--ml-border)' }}>
           <div style={{ marginBottom: 8 }}>
             <CalculatorOutlined /> Калькулятор
           </div>
@@ -172,7 +172,7 @@ const TransactionForm: React.FC<Props> = ({
             style={{ marginBottom: 8 }}
           />
           {calcResult !== null && (
-            <Text strong style={{ color: '#1890ff' }}>
+            <Text strong style={{ color: 'var(--ml-accent)' }}>
               Результат: {formatCurrency(calcResult)}
             </Text>
           )}
